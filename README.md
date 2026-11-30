@@ -37,3 +37,12 @@ mkdocs serve
 ### Scripts 
 
 The scripts directory includes docker env files, docker compose are under `./scripts` folder.
+
+### PostgreSQL 18 data
+
+Both Compose configurations mount `DBDATA_LOCATION_ROOT` at `/var/lib/postgresql`.
+The PostgreSQL 18 image stores its cluster under `18/docker` in that directory.
+For a new installation, use an empty host directory. For an existing PostgreSQL 15
+deployment, back up the database and migrate it to PostgreSQL 18 before starting
+this configuration. For an existing PostgreSQL 18 deployment, verify its current
+data directory and mount before recreating the database container.

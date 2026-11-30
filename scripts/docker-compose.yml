@@ -48,7 +48,7 @@ services:
       - ecoloop-ml
       # - minio
   postgres:
-    image: pgvector/pgvector:pg15
+    image: pgvector/pgvector:pg18
     container_name: postgres-onprem
     # command: postgres -c 'max_connections=200' -c 'shared_buffers=256MB'
     environment:
@@ -57,13 +57,12 @@ services:
       POSTGRES_DB: ${DB_DATABASE_NAME}
       # POSTGRES_INITDB_ARGS: '--encoding=UTF-8 --lc-collate=C.UTF-8 --lc-ctype=C.UTF-8' COMMENTED OUT AS prisma db:migrate is failing (maybe since pg 15 ??)
       POSTGRES_INITDB_ARGS: '--encoding=UTF-8 --lc-collate=C --lc-ctype=C'
-      PG_DATA: /var/lib/postgresql/data
     networks:
       - app_network
     ports:
       - 5432:5432
     volumes:
-      - ${DBDATA_LOCATION_ROOT}:/var/lib/postgresql/data
+      - ${DBDATA_LOCATION_ROOT}:/var/lib/postgresql
 
   mosquitto:
     image: eclipse-mosquitto:2
